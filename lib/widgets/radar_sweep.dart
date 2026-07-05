@@ -56,7 +56,7 @@ class _RadarPainter extends CustomPainter {
 
     // Draw grid circles
     final gridPaint = Paint()
-      ..color = AppColors.accent.withValues(alpha: 0.2)
+      ..color = AppColors.accent.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0;
 
@@ -82,8 +82,8 @@ class _RadarPainter extends CustomPainter {
         center: Alignment.center,
         colors: [
           Colors.transparent,
-          AppColors.accent.withValues(alpha: 0.1),
-          AppColors.accent.withValues(alpha: 0.8),
+          AppColors.accent.withValues(alpha: 0.2),
+          AppColors.accent.withValues(alpha: 0.95),
         ],
         stops: const [0.0, 0.8, 1.0],
         transform: GradientRotation(sweepProgress * 2 * pi),
@@ -96,6 +96,21 @@ class _RadarPainter extends CustomPainter {
       pi / 2, // 90-degree sweep angle
       true,
       sweepPaint,
+    );
+
+    // Draw the bright leading edge beam of the sweep
+    final beamAngle = sweepProgress * 2 * pi + pi / 2;
+    final beamPaint = Paint()
+      ..color = AppColors.accent
+      ..strokeWidth = 2.0
+      ..style = PaintingStyle.stroke
+      ..shadowColor = AppColors.accent
+      ..imageFilter = const ImageFilter.blur(sigmaX: 1.0, sigmaY: 1.0); // Soft glow
+
+    canvas.drawLine(
+      center,
+      Offset(center.dx + cos(beamAngle) * radius, center.dy + sin(beamAngle) * radius),
+      beamPaint,
     );
   }
 
