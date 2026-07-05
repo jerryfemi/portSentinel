@@ -1,6 +1,6 @@
-# portsentinel
+# PortSentinel
 
-A new Flutter project.
+A network vulnerability scanner built with Flutter.
 
 ## Getting Started
 
