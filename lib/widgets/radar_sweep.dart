@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
@@ -100,17 +101,30 @@ class _RadarPainter extends CustomPainter {
 
     // Draw the bright leading edge beam of the sweep
     final beamAngle = sweepProgress * 2 * pi + pi / 2;
-    final beamPaint = Paint()
-      ..color = AppColors.accent
-      ..strokeWidth = 2.0
+    
+    // Draw the glow first
+    final glowPaint = Paint()
+      ..color = AppColors.accent.withValues(alpha: 0.5)
+      ..strokeWidth = 4.0
       ..style = PaintingStyle.stroke
-      ..shadowColor = AppColors.accent
-      ..imageFilter = const ImageFilter.blur(sigmaX: 1.0, sigmaY: 1.0); // Soft glow
+      ..imageFilter = ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0);
 
     canvas.drawLine(
       center,
       Offset(center.dx + cos(beamAngle) * radius, center.dy + sin(beamAngle) * radius),
-      beamPaint,
+      glowPaint,
+    );
+
+    // Draw the sharp core of the beam
+    final corePaint = Paint()
+      ..color = AppColors.accent
+      ..strokeWidth = 2.0
+      ..style = PaintingStyle.stroke;
+
+    canvas.drawLine(
+      center,
+      Offset(center.dx + cos(beamAngle) * radius, center.dy + sin(beamAngle) * radius),
+      corePaint,
     );
   }
 

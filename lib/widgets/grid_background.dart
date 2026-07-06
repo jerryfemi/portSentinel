@@ -12,7 +12,8 @@ class GridBackground extends StatefulWidget {
   State<GridBackground> createState() => _GridBackgroundState();
 }
 
-class _GridBackgroundState extends State<GridBackground> with SingleTickerProviderStateMixin {
+class _GridBackgroundState extends State<GridBackground>
+    with SingleTickerProviderStateMixin {
   Offset? _targetMousePos;
   Offset? _currentMousePos;
   late Ticker _ticker;
@@ -29,7 +30,11 @@ class _GridBackgroundState extends State<GridBackground> with SingleTickerProvid
           if (_currentMousePos == null) {
             _currentMousePos = _targetMousePos;
           } else {
-            _currentMousePos = Offset.lerp(_currentMousePos, _targetMousePos, 0.1);
+            _currentMousePos = Offset.lerp(
+              _currentMousePos,
+              _targetMousePos,
+              0.1,
+            );
           }
         } else if (_currentMousePos != null) {
           // If mouse left, slowly fade the effect out by moving it off-screen or nullifying
@@ -84,12 +89,12 @@ class _ParticlePainter extends CustomPainter {
         // Base idle sway using sine waves
         final double swayX = sin(time * 0.5 + y * 0.05) * 2.0;
         final double swayY = cos(time * 0.5 + x * 0.05) * 2.0;
-        
+
         double px = x + swayX;
         double py = y + swayY;
-        
-        double alpha = 0.15;
-        double dotSize = 1.5;
+
+        double alpha = 0.05;
+        double dotSize = 1.0;
         Color dotColor = AppColors.surfaceHighlight;
 
         // Mouse interaction
@@ -103,8 +108,12 @@ class _ParticlePainter extends CustomPainter {
             final double intensity = 1.0 - (distance / interactionRadius);
 
             // Lighten up
-            alpha = 0.15 + (intensity * 0.85); // Up to 1.0 opacity
-            dotColor = Color.lerp(AppColors.surfaceHighlight, AppColors.accent, intensity)!;
+            alpha = 0.05 + (intensity * 0.75); // Up to 0.8 opacity
+            dotColor = Color.lerp(
+              AppColors.surfaceHighlight,
+              AppColors.accent,
+              intensity,
+            )!;
             dotSize = 1.5 + (intensity * 2.0); // Slightly larger when close
 
             // Sway tracking (repel slightly or pull slightly - let's do a gentle repel)

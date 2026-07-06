@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../widgets/grid_background.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+import '../widgets/push_to_scan_button.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -21,20 +24,16 @@ class HomeScreen extends StatelessWidget {
                 ), // We'll use theme later, placeholder for now
               ),
               const SizedBox(height: 48),
-              ElevatedButton(
-                onPressed: () {
-                  context.go('/devices');
-                },
-                child: const Text('Scan Network'),
+              PushToScanButton(
+                onPressed: () => context.go('/devices'),
               ),
-              const SizedBox(height: 16),
-              OutlinedButton(
+              const SizedBox(height: 32),
+              TextButton(
                 onPressed: () {
                   // In a real app, this might open a dialog to enter an IP, then go to /dashboard/:ip
-                  // For now, we'll just navigate to a dummy IP for testing the routing
                   context.go('/dashboard/192.168.1.1');
                 },
-                child: const Text('Manual IP Scan'),
+                child: Text('Manual IP Scan', style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecondary)),
               ),
             ],
           ),
